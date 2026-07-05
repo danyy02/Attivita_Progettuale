@@ -28,21 +28,6 @@ COLOR_GRAY    = "#3a3a3c"
 GRID_ROWS = 6
 GRID_COLS = EQ_LENGTH
 
-_SPARKS = " ▁▂▃▄▅▆▇█"
-
-def _sparkline(values: List[float], width: int = 22) -> str:
-    """Return a compact ASCII sparkline from a list of float values."""
-    if not values:
-        return ""
-    sampled = values[:: max(1, len(values) // width)][:width]
-    lo, hi = min(sampled), max(sampled)
-    rng = hi - lo or 1.0
-    return "".join(
-        _SPARKS[int((v - lo) / rng * (len(_SPARKS) - 1))]
-        for v in sampled
-    )
-
-
 
 class NerdleGUI:
     def __init__(self) -> None:
@@ -154,9 +139,19 @@ class NerdleGUI:
 
         _sep()
 
-        _lbl(self.sidebar_frame, "Best-fitness curve:").pack(anchor="w")
-        self.lbl_spark = _lbl(self.sidebar_frame, "", font=mono_font)
-        self.lbl_spark.pack(anchor="w", pady=(2, 0))
+        _lbl(self.sidebar_frame, "Best fitness progress:").pack(anchor="w", pady=(0, 4))
+        if USE_CTK:
+            self.progress_bar = ctk.CTkProgressBar(
+                self.sidebar_frame, width=200, height=16,
+                progress_color=COLOR_GREEN, fg_color="#2a2a2a",
+            )
+            self.progress_bar.set(0)
+        else:
+            self.progress_bar = None
+        if self.progress_bar:
+            self.progress_bar.pack(anchor="w", pady=(0, 2))
+        self.lbl_progress_val = _lbl(self.sidebar_frame, "0", font=("Segoe UI", 9))
+        self.lbl_progress_val.pack(anchor="w")
 
         _sep()
 
@@ -243,10 +238,13 @@ class NerdleGUI:
         self.lbl_valid.configure(
             text=f"Valid indivs : {st.get('valid_pct', 0):.1%}"
         )
-        history = st.get("fitness_history", [])
-        if history:
-            best_series = [row[1] for row in history]
-            self.lbl_spark.configure(text=_sparkline(best_series))
+        best = st.get('best_fitness', 0)
+        MAX_FITNESS = 128.0
+        if self.progress_bar:
+            self.progress_bar.set(min(best / MAX_FITNESS, 1.0))
+        self.lbl_progress_val.configure(text=f"{best:.0f}")
+
+
 
     def on_random_game(self) -> None:
         self.solver.reset()
@@ -256,7 +254,9 @@ class NerdleGUI:
         self.last_ga_stats = {}
         for lbl in (self.lbl_gen, self.lbl_best, self.lbl_avg, self.lbl_valid):
             lbl.configure(text=lbl.cget("text").split(":")[0] + " : —")
-        self.lbl_spark.configure(text="")
+        if self.progress_bar:
+            self.progress_bar.set(0)
+        self.lbl_progress_val.configure(text="0")
         self._set_step_state(True)
 
     def on_reset(self) -> None:
@@ -267,7 +267,9 @@ class NerdleGUI:
         self.last_ga_stats = {}
         for lbl in (self.lbl_gen, self.lbl_best, self.lbl_avg, self.lbl_valid):
             lbl.configure(text=lbl.cget("text").split(":")[0] + " : —")
-        self.lbl_spark.configure(text="")
+        if self.progress_bar:
+            self.progress_bar.set(0)
+        self.lbl_progress_val.configure(text="0")
         self._set_step_state(False)
 
     def on_step_clicked(self) -> None:
