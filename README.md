@@ -142,7 +142,7 @@ La funzione di fitness a tre livelli crea il gradiente:
 
 #### 4.3 Selezione (Tournament)
 
-La Tournament Selection (k = 3) è usata seguendo Roli (2026). Non premia eccessivamente l'individuo più adatto, preservando la diversità della popolazione. La pressione selettiva è regolabile tramite k senza ricalcolare l'intera distribuzione di fitness.
+La Tournament Selection (k = 3) non premia eccessivamente l'individuo più adatto, preservando la diversità della popolazione. La pressione selettiva è regolabile tramite k.
 
 #### 4.4 Crossover (Omologous)
 
@@ -200,7 +200,6 @@ Produce `valid_nerdle_equations.txt` (38.707 equazioni). Necessario solo se il f
 #### 6.2 Simulazione da Terminale
 
 ```bash
-cd Nerdle_AI/Nerdle_AI
 python3 main_ga.py
 ```
 
@@ -233,7 +232,6 @@ RIEPILOGO
 #### 6.3 Avviare la GUI
 
 ```bash
-cd Nerdle_AI/Nerdle_AI
 python3 gui.py
 ```
 
