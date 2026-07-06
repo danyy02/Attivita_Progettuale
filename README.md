@@ -105,7 +105,7 @@ In una partita reale di Nerdle, il target è impostato dal server. Ai fini della
     - Generazioni impiegate per convergere.
     - Fitness migliore e media della popolazione finale.
     - Percentuale di equazioni Nerdle valide nella popolazione finale.
-    - Sparkline ASCII dell'andamento della fitness migliore per generazione.
+    - Barra di progresso dell'andamento della fitness migliore.
   - **Controlli**: `Random Game`, `Step`, `Reset`.
   - Il calcolo GA gira in un thread di background; gli aggiornamenti UI sono marshallati via `after()`.
   - Il solver è creato senza nessuna lista di equazioni. Il pool di target è un attributo interno separato usato solo per scegliere il target nascosto.
@@ -238,7 +238,7 @@ python3 gui.py
 Flusso tipico:
 1. Cliccare **Random Game** — sceglie un target nascosto (il GA non lo vede mai).
 2. Cliccare **Step** più volte — ogni click esegue un'evoluzione GA completa dal vocabolario e mostra il guess con i colori G/P/N.
-3. Osservare la sidebar aggiornarsi: generazioni, fitness, % individui validi, sparkline.
+3. Osservare la sidebar aggiornarsi: generazioni, fitness, % individui validi, barra di progresso.
 4. Cliccare **Reset** per ricominciare.
 
 ---
