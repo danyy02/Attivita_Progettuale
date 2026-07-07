@@ -178,12 +178,27 @@ def run_simulation(
 if __name__ == "__main__":
     run_simulation(
         num_games=50,
-        max_rounds=5,
-        pop_size=100,
-        max_generations=200,
+        max_rounds=6,
+        pop_size=150,
+        max_generations=300,
         tournament_k=3,
         elite_size=2,
         pc=0.8,
         pm=0.15,
-        verbose=True,
+        verbose=True,   
     )
+
+## versione per test veloci
+#    run_simulation(
+#         num_games=50,         # Riduciamo i giochi per fare un test rapido
+#         max_rounds=6,         
+#         pop_size=15,          # Popolazione piccolissima
+#         max_generations=20,    # Pochissimo tempo per convergere
+#         tournament_k=2,       # Pressione selettiva ridotta
+#         elite_size=1,         
+#         pc=0.7,               
+#         pm=0.01,              # Mutazione quasi inesistente (no esplorazione)
+#         verbose=True,
+#     )
+
+
